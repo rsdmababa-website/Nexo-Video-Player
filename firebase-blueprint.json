@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and unlocked content details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "unlockedVideos": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Video content details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "url": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "duration": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "url", "thumbnail"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Global application settings like payment numbers",
+      "type": "object",
+      "properties": {
+        "bkash": { "type": "string" },
+        "nagad": { "type": "string" },
+        "rocket": { "type": "string" },
+        "upay": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User documents"
+    },
+    "/settings/payment": {
+      "schema": "AppSettings",
+      "description": "Payment numbers configuration"
+    },
+    "/videos/{videoId}": {
+      "schema": "Video",
+      "description": "Dynamic video collection"
+    }
+  }
+}
